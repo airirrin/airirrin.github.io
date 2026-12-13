@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f3ee">
+  <title>Airin — Marketing & Creative Portfolio</title>
+  <style>
+    :root {
+      --paper: #f5f3ee;
+      --ink: #17213f;
+      --muted: #686b73;
+      --accent: #e6ad35;
+      --line: #d9d6ce;
+      --blue: #182b75;
+      --white: #fffefa;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif; line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 10; background: rgba(245,243,238,.94);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 900; letter-spacing: -.06em; font-size: 23px; }
+    .navlinks { display: flex; gap: 25px; align-items: center; font-size: 11px; font-weight: 800; letter-spacing: .09em; }
+    .navlinks a { color: var(--muted); }
+    .navlinks a:hover { color: var(--ink); }
+    .lang { display: flex; border: 1px solid var(--line); border-radius: 30px; padding: 4px; gap: 3px; }
+    .lang button {
+      border: 0; background: transparent; padding: 8px 12px; border-radius: 20px;
+      font-weight: 800; cursor: pointer; color: var(--muted); font-size: 11px;
+    }
+    .lang button.active { background: var(--blue); color: white; }
+    .hero { min-height: 570px; background: var(--blue); color: white; display: flex; align-items: center; overflow: hidden; }
+    .hero-inner { padding: 90px 0; position: relative; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .2em; font-size: 11px; font-weight: 800; color: var(--accent); }
+    h1 { margin: 28px 0 18px; max-width: 900px; font-size: clamp(54px, 10vw, 112px); line-height: .88; letter-spacing: -.075em; }
+    .hero p { max-width: 590px; color: #e3e6f3; font-size: 17px; }
+    .hero-mark { position: absolute; right: -10px; bottom: 4px; font-size: clamp(110px, 25vw, 300px); line-height: .8; font-weight: 900; color: rgba(255,255,255,.055); letter-spacing: -.1em; pointer-events: none; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
+    .pill { border: 1px solid rgba(255,255,255,.35); border-radius: 30px; padding: 8px 13px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+    section { padding: 100px 0; border-bottom: 1px solid var(--line); }
+    .section-head { display: grid; grid-template-columns: 1fr 2fr; gap: 30px; margin-bottom: 54px; }
+    .section-no { color: var(--accent); font-weight: 900; font-size: 13px; letter-spacing: .15em; }
+    h2 { font-size: clamp(38px, 6vw, 68px); letter-spacing: -.065em; line-height: .95; margin: 8px 0; }
+    .section-intro { max-width: 650px; color: var(--muted); font-size: 17px; align-self: end; }
+    .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+    .profile-grid p { font-size: 20px; max-width: 570px; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 9px; align-content: start; }
+    .skill-list span { border: 1px solid var(--line); border-radius: 30px; padding: 10px 15px; font-size: 12px; font-weight: 700; }
+    .project { padding: 44px 0; border-top: 1px solid var(--line); }
+    .project-top { display: flex; justify-content: space-between; gap: 25px; align-items: flex-start; }
+    .project h3 { font-size: clamp(30px, 5vw, 54px); letter-spacing: -.06em; margin: 0; }
+    .project-date { color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; padding-top: 12px; }
+    .project-sub { color: var(--muted); margin: 7px 0 30px; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 28px 0 35px; }
+    .stat { background: var(--white); padding: 22px; min-height: 112px; }
+    .stat strong { display: block; font-size: clamp(24px, 3vw, 36px); letter-spacing: -.06em; }
+    .stat span { color: var(--muted); font-size: 11px; }
+    .project-details { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    h4 { text-transform: uppercase; letter-spacing: .13em; font-size: 11px; margin: 0 0 14px; }
+    ul { padding-left: 18px; margin: 0; color: var(--muted); }
+    li { margin: 7px 0; }
+    .note { color: var(--muted); font-size: 12px; margin-top: 22px; }
+    .experience { display: grid; grid-template-columns: 1fr 2fr; gap: 35px; padding: 28px 0; border-top: 1px solid var(--line); }
+    .experience h3 { margin: 0; font-size: 26px; letter-spacing: -.04em; }
+    .experience small { display: block; color: var(--muted); margin-top: 8px; text-transform: uppercase; letter-spacing: .1em; font-size: 10px; }
+    .experience p { color: var(--muted); margin-top: 0; }
+    .contact { background: var(--blue); color: white; }
+    .contact .section-no { color: var(--accent); }
+    .contact p { color: #dce1f1; max-width: 600px; }
+    .contact a { display: inline-block; margin-top: 20px; border-bottom: 1px solid var(--accent); padding-bottom: 5px; font-weight: 700; }
+    footer { padding: 25px 0; color: var(--muted); font-size: 11px; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 32px, 600px); }
+      .nav { min-height: 65px; }
+      .navlinks { display: none; }
+      .hero { min-height: 520px; }
+      .section-head, .profile-grid, .project-details, .experience { grid-template-columns: 1fr; gap: 18px; }
+      section { padding: 70px 0; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .project-top { display: block; }
+      .project-date { padding-top: 8px; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">AIRIN.</a>
+    <nav class="navlinks">
+      <a href="#profile" data-i18n="navProfile">PROFILE</a>
+      <a href="#projects" data-i18n="navProjects">PROJECTS</a>
+      <a href="#experience" data-i18n="navExperience">EXPERIENCE</a>
+      <a href="#skills" data-i18n="navSkills">SKILLS</a>
+      <a href="#contact" data-i18n="navContact">CONTACT</a>
+    </nav>
+    <div class="lang" aria-label="Language">
+      <button class="active" id="enBtn" onclick="setLanguage('en')">EN</button>
+      <button id="ruBtn" onclick="setLanguage('ru')">RU</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap hero-inner">
+      <div class="eyebrow" data-i18n="heroEyebrow">PORTFOLIO · 2026</div>
+      <h1 data-i18n="heroTitle">MARKETING &<br>CREATIVE<br>SPECIALIST</h1>
+      <p data-i18n="heroText">I build brands through strategy, creative thinking and content production — from the first idea to measurable results.</p>
+      <div class="hero-meta">
+        <span class="pill">Brand strategy</span><span class="pill">Digital marketing</span><span class="pill">Content production</span><span class="pill">AI tools</span>
+      </div>
+      <div class="hero-mark">A.</div>
+    </div>
+  </div>
+
+  <section id="profile">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="section-no">01 /</div><h2 data-i18n="profileTitle">PROFILE</h2></div>
+        <div class="section-intro" data-i18n="profileIntro">A marketing specialist combining analytical thinking, brand development and visual storytelling.</div>
+      </div>
+      <div class="profile-grid">
+        <p data-i18n="profileBody">I have experience in brand management, digital marketing and content production. I work across the full project cycle: researching the market, developing a strategy, creating concepts, producing content and evaluating performance. I am especially interested in AI-powered creative tools and modern digital solutions.</p>
+        <div class="skill-list">
+          <span>Marketing strategy</span><span>Brand management</span><span>Market research</span><span>Social media</span><span>Content production</span><span>Creative direction</span><span>AI content tools</span><span>Analytics</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="section-no">02 /</div><h2 data-i18n="projectsTitle">SELECTED<br>PROJECTS</h2></div>
+        <div class="section-intro" data-i18n="projectsIntro">A selection of projects where I managed strategy, creative production and social media growth.</div>
+      </div>
+
+      <article class="project">
+        <div class="project-top"><h3>CARDOSO ENGINEERING</h3><div class="project-date">OCT 2026 — PRESENT · DUBAI, UAE</div></div>
+        <div class="project-sub" data-i18n="cardosoSub">SMM & Digital Marketing · Renovation & Interior Design</div>
+        <p data-i18n="cardosoDesc">Full-cycle Instagram management for a renovation and interior design company in Dubai — from content strategy and creative concepts to production, publishing and performance analysis.</p>
+        <div class="stats">
+          <div class="stat"><strong>756 → 2,680</strong><span data-i18n="cardosoStat1">Followers</span></div>
+          <div class="stat"><strong>554.5K+</strong><span data-i18n="views30">Views in 30 days</span></div>
+          <div class="stat"><strong>340.7K+</strong><span data-i18n="cardosoStat3">Unique viewers in 30 days</span></div>
+          <div class="stat"><strong>482K+</strong><span data-i18n="cardosoStat4">Reels views in 30 days</span></div>
+        </div>
+        <div class="project-details">
+          <div><h4 data-i18n="responsibilities">MY RESPONSIBILITIES</h4><ul data-i18n-list="cardosoTasks">
+            <li>Content strategy and planning</li><li>Creative concepts and storytelling</li><li>Reels production and video editing</li><li>Graphic design and visual direction</li><li>AI-powered content creation</li><li>Instagram management and analytics</li>
+          </ul></div>
+          <div><h4 data-i18n="outcome">PROJECT APPROACH</h4><p data-i18n="cardosoOutcome">Organic audience growth without paid advertising. Full ownership of the content process — from idea to execution.</p></div>
+        </div>
+        <div class="note" data-i18n="statsPeriod">Instagram Insights · 30-day period shown in account analytics (13 Nov – 12 Dec 2026).</div>
+      </article>
+
+      <article class="project">
+        <div class="project-top"><h3>DERMAGLAZE</h3><div class="project-date">2026 · K-BEAUTY</div></div>
+        <div class="project-sub" data-i18n="dermaSub">SMM & Brand Development · Central Asia & Russia</div>
+        <p data-i18n="dermaDesc">Developed social media promotion from the launch stage, starting with an account that had zero followers. Focused on market research, brand communication, creative content and influencer outreach.</p>
+        <div class="stats">
+          <div class="stat"><strong>0 → 559</strong><span data-i18n="dermaStat1">Followers</span></div>
+          <div class="stat"><strong>308.9K</strong><span data-i18n="views30">Views in 30 days</span></div>
+          <div class="stat"><strong>+274</strong><span data-i18n="dermaStat3">Net followers in 30 days</span></div>
+          <div class="stat"><strong>259K</strong><span data-i18n="dermaStat4">Reels views in 30 days</span></div>
+        </div>
+        <div class="project-details">
+          <div><h4 data-i18n="responsibilities">MY RESPONSIBILITIES</h4><ul data-i18n-list="dermaTasks">
+            <li>Market and competitor research</li><li>Influencer research and communication</li><li>Content strategy and planning</li><li>Creative concepts and idea generation</li><li>Social media post design</li><li>Visual communication development</li>
+          </ul></div>
+          <div><h4 data-i18n="outcome">PROJECT APPROACH</h4><p data-i18n="dermaOutcome">Built the account’s content direction from the ground up, combining product communication with engaging, creator-led storytelling.</p></div>
+        </div>
+        <div class="note" data-i18n="dermaStatsPeriod">Instagram Insights · 30-day period shown in account analytics (13 Nov – 12 Dec 2026).</div>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="section-no">03 /</div><h2 data-i18n="experienceTitle">EXPERIENCE</h2></div>
+        <div class="section-intro" data-i18n="experienceIntro">Professional experience in brand management, marketing operations and business analytics.</div>
+      </div>
+      <div class="experience">
+        <div><h3>JOSEPH KAZAKHSTAN</h3><small data-i18n="josephRole">Brand Manager · Dental & Medical Industry</small></div>
+        <div>
+          <p data-i18n="josephDesc">Managed a portfolio of five dental and medical brands, supporting brand development, sales performance and regional marketing activities.</p>
+          <ul data-i18n-list="josephTasks">
+            <li>Brand promotion and marketing planning</li><li>Market, sales and competitor analysis</li><li>SKU and ABC analysis</li><li>Sales team training and product education</li><li>Performance monitoring across regional teams</li>
+          </ul>
+          <p class="note"><strong data-i18n="brandsLabel">Brands:</strong> DIO, ZION, Neodent, Siger, Majestic and other dental and medical brands.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="section-no">04 /</div><h2 data-i18n="skillsTitle">SKILLS &<br>TOOLS</h2></div>
+        <div class="section-intro" data-i18n="skillsIntro">A mix of strategic, creative and analytical skills for building and growing brands.</div>
+      </div>
+      <div class="profile-grid">
+        <div><h4 data-i18n="skillMarketing">MARKETING</h4><div class="skill-list"><span>Brand Strategy</span><span>Market Research</span><span>Digital Marketing</span><span>SMM</span><span>Influencer Marketing</span><span>Project Management</span></div></div>
+        <div><h4 data-i18n="skillCreative">CREATIVE & ANALYTICS</h4><div class="skill-list"><span>Content Strategy</span><span>Reels & Video Editing</span><span>Graphic Design</span><span>AI Tools</span><span>Content Creation</span><span>Performance Analytics</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="section-no">05 /</div><h2 data-i18n="contactTitle">LET'S WORK<br>TOGETHER.</h2>
+      <p data-i18n="contactText">Have a project in mind or looking for a marketing and creative specialist? Get in touch.</p>
+      <a href="mailto:YOUR_EMAIL@example.com">YOUR_EMAIL@example.com ↗</a>
+      <p class="note" data-i18n="contactNote">Replace this placeholder with your professional email and add your LinkedIn / Instagram links.</p>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">© 2026 AIRIN · PORTFOLIO</div></footer>
+
+<script>
+const translations = {
+  en: {
+    navProfile:"PROFILE", navProjects:"PROJECTS", navExperience:"EXPERIENCE", navSkills:"SKILLS", navContact:"CONTACT",
+    heroEyebrow:"PORTFOLIO · 2026", heroTitle:"MARKETING &<br>CREATIVE<br>SPECIALIST",
+    heroText:"I build brands through strategy, creative thinking and content production — from the first idea to measurable results.",
+    profileTitle:"PROFILE", profileIntro:"A marketing specialist combining analytical thinking, brand development and visual storytelling.",
+    profileBody:"I have experience in brand management, digital marketing and content production. I work across the full project cycle: researching the market, developing a strategy, creating concepts, producing content and evaluating performance. I am especially interested in AI-powered creative tools and modern digital solutions.",
+    projectsTitle:"SELECTED<br>PROJECTS", projectsIntro:"A selection of projects where I managed strategy, creative production and social media growth.",
+    cardosoSub:"SMM & Digital Marketing · Renovation & Interior Design",
+    cardosoDesc:"Full-cycle Instagram management for a renovation and interior design company in Dubai — from content strategy and creative concepts to production, publishing and performance analysis.",
+    cardosoStat1:"Followers", views30:"Views in 30 days", cardosoStat3:"Unique viewers in 30 days", cardosoStat4:"Reels views in 30 days",
+    responsibilities:"MY RESPONSIBILITIES", outcome:"PROJECT APPROACH",
+    cardosoOutcome:"Organic audience growth without paid advertising. Full ownership of the content process — from idea to execution.",
+    statsPeriod:"Instagram Insights · 30-day period shown in account analytics (13 Nov – 12 Dec 2026).",
+    dermaSub:"SMM & Brand Development · Central Asia & Russia",
+    dermaDesc:"Developed social media promotion from the launch stage, starting with an account that had zero followers. Focused on market research, brand communication, creative content and influencer outreach.",
+    dermaStat1:"Followers", dermaStat3:"Net followers in 30 days", dermaStat4:"Reels views in 30 days",
+    dermaOutcome:"Built the account’s content direction from the ground up, combining product communication with engaging, creator-led storytelling.",
+    dermaStatsPeriod:"Instagram Insights · 30-day period shown in account analytics (13 Nov – 12 Dec 2026).",
+    experienceTitle:"EXPERIENCE", experienceIntro:"Professional experience in brand management, marketing operations and business analytics.",
+    josephRole:"Brand Manager · Dental & Medical Industry",
+    josephDesc:"Managed a portfolio of five dental and medical brands, supporting brand development, sales performance and regional marketing activities.",
+    brandsLabel:"Brands:", skillsTitle:"SKILLS &<br>TOOLS", skillsIntro:"A mix of strategic, creative and analytical skills for building and growing brands.",
+    skillMarketing:"MARKETING", skillCreative:"CREATIVE & ANALYTICS", contactTitle:"LET'S WORK<br>TOGETHER.",
+    contactText:"Have a project in mind or looking for a marketing and creative specialist? Get in touch.",
+    contactNote:"Replace this placeholder with your professional email and add your LinkedIn / Instagram links."
+  },
+  ru: {
+    navProfile:"ОБО МНЕ", navProjects:"ПРОЕКТЫ", navExperience:"ОПЫТ", navSkills:"НАВЫКИ", navContact:"КОНТАКТЫ",
+    heroEyebrow:"ПОРТФОЛИО · 2026", heroTitle:"МАРКЕТИНГ И<br>КРЕАТИВНЫЕ<br>РЕШЕНИЯ",
+    heroText:"Развиваю бренды с помощью стратегии, креативных идей и создания контента — от первой идеи до измеримого результата.",
+    profileTitle:"ОБО МНЕ", profileIntro:"Маркетолог, объединяющий аналитическое мышление, развитие брендов и визуальный сторителлинг.",
+    profileBody:"У меня есть опыт в бренд-менеджменте, digital-маркетинге и создании контента. Работаю на всех этапах проекта: от исследования рынка и разработки стратегии до генерации идей, производства контента и анализа результатов. Особенно интересуюсь AI-инструментами для креатива и современными digital-решениями.",
+    projectsTitle:"ИЗБРАННЫЕ<br>ПРОЕКТЫ", projectsIntro:"Проекты, в которых я отвечала за стратегию, креативное производство и развитие социальных сетей.",
+    cardosoSub:"SMM и Digital Marketing · Реновация и дизайн интерьеров",
+    cardosoDesc:"Полное ведение Instagram компании по реновации и дизайну интерьеров в Дубае: от контент-стратегии и креативных концепций до съёмки, монтажа, публикаций и анализа результатов.",
+    cardosoStat1:"Подписчиков", views30:"Просмотров за 30 дней", cardosoStat3:"Уникальных зрителей за 30 дней", cardosoStat4:"Просмотров Reels за 30 дней",
+    responsibilities:"МОЯ ЗОНА ОТВЕТСТВЕННОСТИ", outcome:"ПОДХОД К ПРОЕКТУ",
+    cardosoOutcome:"Органический рост аудитории без платной рекламы. Полный контроль над контент-процессом — от идеи до реализации.",
+    statsPeriod:"Статистика Instagram · Период аналитики: 13 ноября — 12 декабря 2026 года.",
+    dermaSub:"SMM и развитие бренда · Центральная Азия и Россия",
+    dermaDesc:"Продвижение корейского косметического бренда с этапа запуска — аккаунт начинал с нуля подписчиков. В фокусе: исследование рынка, коммуникация бренда, креативный контент и работа с блогерами.",
+    dermaStat1:"Подписчиков", dermaStat3:"Чистый прирост за 30 дней", dermaStat4:"Просмотров Reels за 30 дней",
+    dermaOutcome:"Выстроила контент-направление аккаунта с нуля, сочетая презентацию продуктов с вовлекающим контентом и работой с авторами.",
+    dermaStatsPeriod:"Статистика Instagram · Период аналитики: 13 ноября — 12 декабря 2026 года.",
+    experienceTitle:"ОПЫТ РАБОТЫ", experienceIntro:"Профессиональный опыт в бренд-менеджменте, маркетинговых процессах и бизнес-аналитике.",
+    josephRole:"Бренд-менеджер · Стоматология и медицинское оборудование",
+    josephDesc:"Управление портфелем из пяти стоматологических и медицинских брендов: развитие брендов, анализ продаж и региональная маркетинговая поддержка.",
+    brandsLabel:"Бренды:", skillsTitle:"НАВЫКИ И<br>ИНСТРУМЕНТЫ", skillsIntro:"Сочетание стратегических, креативных и аналитических навыков для развития брендов.",
+    skillMarketing:"МАРКЕТИНГ", skillCreative:"КРЕАТИВ И АНАЛИТИКА", contactTitle:"ДАВАЙТЕ<br>СОТРУДНИЧАТЬ.",
+    contactText:"Есть проект или ищете специалиста по маркетингу и креативу? Буду рада обсудить сотрудничество.",
+    contactNote:"Замените этот текст на рабочую почту и добавьте ссылки на LinkedIn / Instagram."
+  }
+};
+const lists = {
+  en: {
+    cardosoTasks:["Content strategy and planning","Creative concepts and storytelling","Reels production and video editing","Graphic design and visual direction","AI-powered content creation","Instagram management and analytics"],
+    dermaTasks:["Market and competitor research","Influencer research and communication","Content strategy and planning","Creative concepts and idea generation","Social media post design","Visual communication development"],
+    josephTasks:["Brand promotion and marketing planning","Market, sales and competitor analysis","SKU and ABC analysis","Sales team training and product education","Performance monitoring across regional teams"]
+  },
+  ru: {
+    cardosoTasks:["Разработка контент-стратегии и планирование","Генерация креативных идей и сторителлинг","Съёмка Reels и видеомонтаж","Дизайн и визуальное направление","Создание контента с помощью AI","Ведение Instagram и анализ результатов"],
+    dermaTasks:["Анализ рынка и конкурентов","Поиск блогеров и коммуникация с ними","Разработка контент-плана","Генерация идей и креативных концепций","Дизайн публикаций для соцсетей","Разработка визуальной коммуникации бренда"],
+    josephTasks:["Продвижение брендов и маркетинговое планирование","Анализ рынка, продаж и конкурентов","SKU- и ABC-анализ","Обучение команды продаж и продуктовые тренинги","Контроль показателей региональных команд"]
+  }
+};
+function setLanguage(lang) {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (translations[lang][key]) el.innerHTML = translations[lang][key];
+  });
+  document.querySelectorAll("[data-i18n-list]").forEach(el => {
+    const key = el.getAttribute("data-i18n-list");
+    el.innerHTML = lists[lang][key].map(item => `<li>${item}</li>`).join("");
+  });
+  document.getElementById("enBtn").classList.toggle("active", lang === "en");
+  document.getElementById("ruBtn").classList.toggle("active", lang === "ru");
+}
+</script>
+</body>
+</html>
